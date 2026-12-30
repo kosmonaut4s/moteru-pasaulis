@@ -82,7 +82,7 @@ const POSES = [
 {t:"Masažo vakaras",i:"drop",hu:"Pirma pečiai. Paskui pečiai. Ir dar truputį pečiai.",st:["Sušildykite kambarį ir rankas.","Aliejumi masažuokite pečius, nugarą, pėdas.","Klauskite: stipriau, švelniau, kitur?","Pasikeiskite vietomis."],co:"Masažinis aliejus gali pažeisti latekso prezervatyvus, todėl jiems rinkitės vandens ar silikono pagrindo lubrikantą."}
 ];
 /* 30 juokingų scenų: img/k1.webp – img/k30.webp */
-const KAMA = `Sulūžęs flamingas|Teorijoje – grakštus paukštis. Praktikoje – du išsigandę garniai ant čiužinio spyruoklių.
+const KAMA30 = `Sulūžęs flamingas|Teorijoje – grakštus paukštis. Praktikoje – du išsigandę garniai ant čiužinio spyruoklių.
 Žmogaus mazgas|Klausimas ne „ar patogu“, o „kieno čia koja?“
 Jogos čempionai|Žemyn žiūrintis šuo. Po juo – žemyn žiūrintis vyras. „Krak“ į programą neįėjo.
 Paskutinis bandymas|Ji dar skaito instrukciją. Jis jau miega 47 puslapiais toliau.

@@ -4,8 +4,8 @@ const fresh = () => ({ v: 1, onb: false,
   prof: { name: "Viktorija", nick: "Vika, Viktoriuk", age: "", int: [], goals: [], humor: [] },
   cyc: { mode: "cikl", len: 28, dur: 5 }, per: [], logs: {},
   prefs: { look: "auto", tone: "ros", calm: false, detail: false },
-  rem: [], fired: {}, done: {}, read: [], fav: [], pts: {}, chal: {}, rut: [], rdone: {}, plan: [], docq: [], docown: [], ach: [] });
-let S = fresh(), mainKey = null, memOnly = false;
+  rem: [], fired: {}, done: {}, read: [], fav: [], pts: {}, chal: {}, rut: [], rdone: {}, plan: [], docq: [], docown: [], ach: [], m: mfresh() });
+let S, mainKey = null, memOnly = false;
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { memOnly = true; return null; } },
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch { memOnly = true; return false; } },
   del(k) { try { localStorage.removeItem(k); } catch {} } };
@@ -55,5 +55,5 @@ function clean(o) { // importuoti ar seni duomenys: tik žinomi laukai ir tinkam
   f.rut = arr(o.rut).map((x, i) => ({ id: "u" + i, t: str(obj(x).t, 80), st: strs(obj(x).st).slice(0, 20) })).filter(x => x.t); const um = Object.fromEntries(arr(o.rut).map((x, i) => [obj(x).id, "u" + i]));
   f.rdone = byDay(o.rdone, v => arr(v).map(x => { const [a, b] = str(x, 20).split(":"); return um[a] ? um[a] + ":" + (+b || 0) : ""; }).filter(Boolean));
   f.plan = arr(o.plan).map(x => ({ d: ISO.test(obj(x).d) ? x.d : today(), k: str(obj(x).k, 40), t: str(obj(x).t, 1000) })); f.docq = strs(o.docq); f.docown = strs(o.docown); f.ach = arr(o.ach).filter(x => ACH.some(a => a[0] === x));
-  return f;
+  f.m = mclean(o.m); return f;
 }
