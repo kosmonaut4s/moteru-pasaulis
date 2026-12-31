@@ -1,10 +1,10 @@
 /* Saugykla: duomenys lieka šiame įrenginyje. Su PIN jie šifruojami (PBKDF2 + AES-GCM). */
 const DB_KEY = "mp.data", DU_KEY = "mp.du";
-const fresh = () => ({ v: 1, onb: false,
+const fresh = () => { const f = { v: 1, onb: false,
   prof: { name: "Viktorija", nick: "Vika, Viktoriuk", age: "", int: [], goals: [], humor: [] },
   cyc: { mode: "cikl", len: 28, dur: 5 }, per: [], logs: {},
-  prefs: { look: "auto", tone: "ros", calm: false, detail: false, full: true, inst: false },
-  rem: [], fired: {}, done: {}, read: [], fav: [], pts: {}, chal: {}, rut: [], rdone: {}, plan: [], docq: [], docown: [], ach: [], m: mfresh() });
+  prefs: { look: "dark", tone: "ros", calm: false, detail: false, full: true, inst: false, v2: true },
+  rem: [], fired: {}, done: {}, read: [], fav: [], pts: {}, chal: {}, rut: [], rdone: {}, plan: [], docq: [], docown: [], ach: [], m: mfresh() }; f.gd = gdStart(f); return f; };
 let S, mainKey = null, memOnly = false;
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { memOnly = true; return null; } },
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch { memOnly = true; return false; } },
@@ -46,7 +46,7 @@ function clean(o) { // importuoti ar seni duomenys: tik žinomi laukai ir tinkam
   f.logs = byDay(o.logs, v => { v = obj(v); const q = {}; if (MOODS[v.mood]) q.mood = v.mood;
     for (const [k, a, b] of [["energy", 1, 5], ["sleep", 1, 5], ["stress", 1, 5], ["pain", 0, 10], ["head", 0, 3], ["skin", 0, 3], ["app", 0, 2], ["flow", 0, 4], ["water", 0, 30], ["ex", 0, 600]]) { const n = num(v[k], a, b, null); if (n != null) q[k] = n; }
     q.sy = arr(v.sy).filter(x => SYMPT.includes(x)); if (v.note) q.note = str(v.note); return q; });
-  f.prefs = { look: ["auto", "light", "dark"].includes(r.look) ? r.look : "auto", tone: ["ros", "lav", "but"].includes(r.tone) ? r.tone : "ros", calm: !!r.calm, detail: !!r.detail, full: r.full !== false, inst: !!r.inst };
+  f.prefs = { v2: true, look: ["auto", "light", "dark"].includes(r.look) && (r.v2 || r.look !== "auto") ? r.look : "dark", tone: ["ros", "lav", "but"].includes(r.tone) ? r.tone : "ros", calm: !!r.calm, detail: !!r.detail, full: r.full !== false, inst: !!r.inst };
   f.rem = arr(o.rem).map((x, i) => ({ id: "r" + i + Math.random().toString(36).slice(2, 7), old: str(obj(x).id, 30), type: str(obj(x).type, 12), title: str(obj(x).title, 120), time: /^\d\d:\d\d$/.test(obj(x).time) ? x.time : "09:00", rep: ["kasdien", "savaite", "karta"].includes(obj(x).rep) ? x.rep : "kasdien", date: ISO.test(obj(x).date) ? x.date : null, before: Math.round(num(obj(x).before, 0, 7, 2)), on: obj(x).on !== false })).filter(x => RTYPE[x.type]);
   const idm = Object.fromEntries(f.rem.map(x => [x.old, x.id])); f.rem.forEach(x => delete x.old);
   for (const [k, v] of Object.entries(obj(o.fired))) if (idm[k] && ISO.test(v)) f.fired[idm[k]] = v;
@@ -55,5 +55,5 @@ function clean(o) { // importuoti ar seni duomenys: tik žinomi laukai ir tinkam
   f.rut = arr(o.rut).map((x, i) => ({ id: "u" + i, t: str(obj(x).t, 80), st: strs(obj(x).st).slice(0, 20) })).filter(x => x.t); const um = Object.fromEntries(arr(o.rut).map((x, i) => [obj(x).id, "u" + i]));
   f.rdone = byDay(o.rdone, v => arr(v).map(x => { const [a, b] = str(x, 20).split(":"); return um[a] ? um[a] + ":" + (+b || 0) : ""; }).filter(Boolean));
   f.plan = arr(o.plan).map(x => ({ d: ISO.test(obj(x).d) ? x.d : today(), k: str(obj(x).k, 40), t: str(obj(x).t, 1000) })); f.docq = strs(o.docq); f.docown = strs(o.docown); f.ach = arr(o.ach).filter(x => ACH.some(a => a[0] === x));
-  f.m = mclean(o.m); return f;
+  f.m = mclean(o.m); f.gd = gdClean(o.gd, f); return f;
 }

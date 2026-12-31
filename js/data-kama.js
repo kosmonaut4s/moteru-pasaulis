@@ -15,7 +15,7 @@ nes|3|5|1|Romantika prasidėjo ant lovos, baigėsi ant kilimo.
 rom|2|5|2|Švelnus judesys, netikslus nusileidimas, pėda skruoste.
 lan|4|5|1|Įėjimas buvo lengvas. Išėjimo planas nepridėtas.
 nes|2|4|1|Pačiu gražiausiu momentu blauzda pareiškia savo nuomonę.
-rom|1|5|3|Viskas būtų gerai, jei ne tas žvilgsnis nuo lovos krašto.
+rom|1|5|3|Viskas būtų gerai, jei ne Ryžės žvilgsnis. Ir ne Diukos klausimai akyse.
 rom|1|5|5|Vienas netyčia pakuteno, ir rimtis baigėsi visam vakarui.
 bal|2|4|2|Sofa sakė „trivietė“. Meluoja kaip visada.
 pus|4|5|1|Stovint ant čiužinio svorio centras tampa filosofine sąvoka.
@@ -59,8 +59,8 @@ Sinchroninis plaukimas|akr|3|5|2|Ritmas turėjo būti bendras. Vienas šoka vals
 Stalas ne pietums|bal|4|5|1|Nustumti viską ranka atrodo įspūdingai. Tada tenka valyti.|Sriubos buvo gaila labiausiai.|🍽️🥣💥
 Kaktusas ir balionas|lan|2|4|3|Vienas tris dienas nesiskutęs, kitas labai jautrus kuteniui.|Kiekvienas bučinys – su garso efektais.|🌵🎈😆
 Tyliai, vaikai miega|pav|2|5|3|Kiekvienas girgždesys skamba kaip fejerverkas.|„Mama, ką jūs darot?“ – „Tvarkom lovą!“|🤫🧸🚸
-Šuns nuomonė|rom|1|5|3|Bruno mano, kad žaidžiate. Jis irgi nori.|Atneštas kamuoliukas padėtas tiesiai ant krūtinės.|🐶🎾❤️
-Katės teismas|rom|1|5|3|Murzė žiūri nuo spintos. Ji nemirksi.|Nuosprendis: kalti. Bausmė: vakarienė jai.|🐱⚖️🍗
+Šuns nuomonė|rom|1|5|3|Diuka mano, kad žaidžiate. Ir irgi nori.|Atneštas kamuoliukas padėtas tiesiai ant krūtinės.|🐶🎾❤️
+Katės teismas|rom|1|5|3|Ryžė žiūri nuo spintos. Ji nemirksi.|Nuosprendis: kalti. Bausmė: vakarienė jai.|🐱⚖️🍗
 Statybininkų pertrauka|teo|2|4|3|Pagal schemą trūksta vienos rankos ir dviejų varžtų.|Kaip visada, lieka viena nereikalinga detalė.|👷🔧🧩
 Saldus gyvenimas|nes|2|5|2|Medus turėjo būti romantiškas. Dabar esate suklijuoti.|Patalynė prašo politinio prieglobsčio.|🍯🐝🛏️
 Aukštyn kojomis|akr|5|5|1|Žvakė prie sienos trisdešimt sekundžių. Planuota.|Realybė: keturios sekundės ir paveikslas.|🕯️🤸🖼️
