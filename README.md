@@ -4,7 +4,7 @@ Statische Web-App (HTML/CSS/JS, kein Build nötig; einziges Fremdpaket ist three
 
 - **Hosten:** Ordnerinhalt auf einen beliebigen HTTPS-Webspace legen (z. B. GitHub Pages, Netlify Drop). Danach ist sie als App installierbar und läuft offline. PIN und Benachrichtigungen brauchen HTTPS.
 - **Lokal testen:** `python3 -m http.server` im Ordner, dann `http://localhost:8000`.
-- **Update:** nach Änderungen in `sw.js` die Version (`mp-21` usw.) erhöhen, sonst zeigt der Cache die alte Fassung. Schlüssel `mp.data` und `mp.du` nicht umbenennen, dort liegen die Einträge.
+- **Update:** nach Änderungen in `sw.js` die Version (`mp-22` usw.) erhöhen, sonst zeigt der Cache die alte Fassung. Schlüssel `mp.data` und `mp.du` nicht umbenennen, dort liegen die Einträge.
 - **Automatisches Update:** `js/naujinys.js`. Die neue Version lädt im Hintergrund mit Fortschritt, meldet sich dann mit „Atnaujinimas paruoštas“ und wechselt beim Tippen, beim nächsten Start oder wenn die App in den Hintergrund geht.
 - **Dateien:** `js/data-*.js` Texte, `js/store.js` Speicher und Verschlüsselung, `js/cycle.js` Zyklusrechnung, `js/art.js` Zeichnungen, `js/pets.js` Diuka und Ryžė, `js/garden.js` Gartenspiel, `js/magija.js` Lichtshow, Kameras, Aufgaben für Vika, Foto, Spieluhr, `js/app.js` Ansichten.
 - **3D-Garten:** `pasaka.glb` (Welt), `v.glb` (Viktorija), `d.glb`/`c.glb` (Diuka, Ryžė), `u.glb`/`o.glb` (Einhorn, Eule), `geles.glb` (eigene Blumen), `augalai.glb` (Pflanzen), Quellen in `blender/` (Blender-Python, three.js-Szene, esbuild). three.js: MIT-Lizenz.

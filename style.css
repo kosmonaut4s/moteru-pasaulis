@@ -382,3 +382,18 @@ html.dk{--w0:#35156fb8;--w1:#a878ec;--w2:#6b43c4;--w3:#a03a96;--w4:#e879ba}#fx i
 html.dk .big .ring [opacity='.45']{opacity:.75}
 .key .k-bl{background:#e0307a}.key .k-ov{background:#ffc64d}.key .k-fe{background:#cfb0fc}
 @media(min-width:760px){.lkt{right:auto;left:16px}}
+
+/* ===== Sodo valdymas po vaizdu ===== */
+.gwrap{height:calc(100dvh - 236px - env(safe-area-inset-bottom));min-height:360px;max-height:860px;margin-bottom:0}
+#gdok{display:grid;align-content:center;gap:8px;min-height:124px;padding:12px 12px 4px;margin:0 auto 22px;width:min(100%,520px)}
+#gdok .gbar{margin:0;width:100%}#gdok .gbar button{padding:5px 2px 6px;border-radius:20px}#gdok .gbar img{width:34px;height:34px;margin-bottom:0}#gdok .gcam{margin:0 auto}
+#gdok .ghint{margin:0;display:grid;grid-template-columns:46px 1fr;gap:8px 12px;padding:12px 14px;border-radius:26px;align-self:auto}.ghint img{width:46px;height:46px;object-fit:contain}.ghint p{margin:0}.ghint p b{display:block;font-size:16.5px}.ghint small{font-size:14px}.ghint>div{grid-column:1/-1;display:flex;gap:8px}.ghint>div button{flex:1;min-height:46px;font-size:15.5px}
+.ghint .b2,html.dk .ghint .b2{background:#f3dcf0;color:#6b2272}html.dk .ghint .b2{background:#7a4fd0;color:#fff}
+.gwrap:has(.no3d)+#gdok .gcam{display:none}
+@media(min-width:760px){.gwrap{height:calc(100dvh - 170px)}}
+[data-sec=sodas] #toast{bottom:calc(240px + env(safe-area-inset-bottom))}@media(min-width:760px){[data-sec=sodas] #toast{bottom:180px}}
+button.glv{border:0;text-align:left;cursor:pointer}.glv small{display:block;font:650 12.5px/1.2 Figtree,sans-serif;margin-top:4px;opacity:.85}
+.gkl{display:grid;gap:8px;margin-top:12px}.gk{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;width:100%;min-height:62px;padding:8px 14px 8px 10px;border:0;border-radius:20px;text-align:left;color:inherit;font:inherit;background:linear-gradient(#fff,#ffe6f5);box-shadow:inset 0 0 0 1.5px #f39ad6}.gk img,.gk .bloom{width:46px;height:46px;object-fit:contain}.gk b{display:block;font-size:16px;line-height:1.2}.gk small{display:block;font-size:13.5px;line-height:1.3;opacity:.85}.gk.ok{opacity:.6;box-shadow:none;min-height:50px}.gk .ic{width:22px}
+html.dk .gk{background:linear-gradient(#6a40c4,#4a289a);box-shadow:inset 0 0 0 1.5px #a878ec;color:#fff}
+.cia{animation:cia .65s ease-in-out 4 alternate}@keyframes cia{to{box-shadow:0 0 0 5px #f0459f}}
+.glv img{grid-row:1/4}.glv small{grid-column:2;margin-top:3px}
