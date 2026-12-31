@@ -1,6 +1,6 @@
 /* Diuka (šuo) ir Ryžė (katė): gyva scena pradžioje ir trumpos reakcijos. Judesiai – iš 3D modelių su griaučiais atvaizduoti kadrai. */
 // 3D modelių atvaizduotos juostos: [kadro plotis, aukštis, kadrai, trukmė s, mastelis]
-const SP = {"d-eiti": [197, 127, 16, 0.79, 0.84], "d-begti": [195, 129, 12, 0.5, 0.84], "d-stoveti": [170, 144, 16, 2, 0.74], "d-sedeti": [181, 151, 16, 2, 0.705], "d-miegoti": [162, 110, 16, 3, 0.773], "d-sokti": [119, 205, 16, 1.33, 0.941], "d-loti": [191, 144, 16, 1.58, 0.74], "c-eiti": [143, 148, 16, 0.79, 0.773], "c-stoveti": [127, 157, 16, 2.38, 0.705], "c-sedeti": [120, 169, 16, 2, 0.672], "c-miegoti": [102, 122, 16, 3, 0.74], "c-sokti": [92, 179, 16, 1.33, 0.941], "c-loti": [108, 151, 16, 1.58, 0.74]};
+const SP = {"d-eiti": [306, 209, 16, 0.85, 0.4959], "d-begti": [299, 224, 12, 0.55, 0.515], "d-stoveti": [217, 226, 16, 2, 0.4386], "d-sedeti": [182, 257, 16, 2.4, 0.4196], "d-miegoti": [277, 157, 16, 3.2, 0.4577], "d-sokti": [167, 256, 16, 1.25, 0.5722], "d-loti": [202, 233, 16, 1.6, 0.4386], "c-eiti": [306, 176, 16, 0.85, 0.4577], "c-stoveti": [207, 201, 16, 2.8, 0.4005], "c-sedeti": [207, 227, 16, 2.4, 0.3624], "c-miegoti": [203, 122, 16, 3.2, 0.4386], "c-sokti": [165, 246, 16, 1.25, 0.5341], "c-loti": [203, 202, 16, 1.6, 0.4005]};
 const PETDO = { sit: ["sedeti", "stoveti"], play: ["sokti", "loti"], rest: ["miegoti"] };
 const PN = { d: "Diuka", c: "Ryžė" }, one = a => a[Math.random() * a.length | 0];
 let ST = null; // gyva scena; perpiešiant puslapį elementas perkeliamas, todėl judesys nenutrūksta

@@ -62,8 +62,10 @@ for nm,k,src in CL:
         if n[:5] in('thumb','index','middl','ring_','pinky') and nm not in('laisto','skina','glosto'): lq=(WR[PAR[n]].inv()*WR[n]);WR[n]=WR[PAR[n]]*Ro.from_rotvec(lq.as_rotvec()*.22)
         if nm in('stovi','dairosi','kalba','taip','burtai','barsto','dziaugiasi') and n[:4] in('thig','calf','foot','ball'):
             WR[n]=Ro.from_rotvec(WR[n].as_rotvec()*.38)
-            if n[:4] in('thig','calf'): WR[n]=Ro.from_rotvec([0,0,(-1 if n[-1]=='l' else 1)*.085])*WR[n]
+            if n[:4] in('thig','calf'): WR[n]=Ro.from_rotvec([0,0,(-1 if n[-1]=='l' else 1)*.030])*WR[n]
         if n=='pelvis' and nm in('stovi','dairosi','kalba','taip','burtai'): WR[n]=Ro.from_rotvec(WR[n].as_rotvec()*[1,.4,1])
+        if nm in('stovi','dairosi','kalba','taip','burtai','dziaugiasi','soka','eina') and n in('pelvis','spine_01','spine_02','spine_03','neck_01','head'): # tiesi, moteriška laikysena: be kuprinimosi į priekį
+            rv=WR[n].as_rotvec();m0=rv.mean(0);k_=.55 if nm!='soka' else .9;WR[n]=Ro.from_rotvec((rv-m0)*k_+m0*[.0,.6,.4]+[(-.035 if n in('spine_02','spine_03') else .02 if n=='head' else 0),0,0])
         q=(WR[PAR[n]].inv()*WR[n]).as_quat()
         for i in range(1,T):
             if q[i]@q[i-1]<0: q[i]=-q[i]
