@@ -8,7 +8,7 @@ def mat(n):
     return MAT[n]
 # ---------- 1. ankstesni gėlių ir dekoracijų modeliai ----------
 bpy.ops.import_scene.gltf(filepath='/home/claude/b3d/sodas.glb')
-old={o.name for o in bpy.data.objects};DROP={'medis','vysnia','ruduo','egle','namas','krumas','grybas','akmuo'}
+old={o.name for o in bpy.data.objects};DROP={'medis','vysnia','ruduo','egle','namas','krumas','grybas','akmuo','sniegas','zole','daigas','pumpuras'} | {f'f{i}' for i in range(12)} - {'suolas'}
 for o in list(bpy.data.objects):
     if o.name in DROP or(o.parent and o.parent.name in DROP): bpy.data.objects.remove(o)
 for m in list(bpy.data.materials): MAT.setdefault(m.name.split('.')[0],m)
@@ -51,7 +51,7 @@ def kit(src,name,h,keep=1.,mats=None):
     o.name=name;me.name=name;print(name,sum(len(p.vertices)-2 for p in me.polygons));return o
 kit('CherryBlossom_3','T_vysnia',3.6,.62);kit('TwistedTree_1','T_burtu',4.2,.62);kit('TwistedTree_3','T_burtu2',4.4,.6);kit('TallThick_1','T_melyna',4.6,.6);kit('GiantPine_1','T_svyruoklis',4.4,.6)
 kit('Bush_Common_Flowers','B1',.8,.8);kit('Bush_Large_Flowers','B2',1.15,.85);kit('Fern_2','P_papartis',.42);kit('Clover_1','P_dobilas',.32);kit('Plant_7_Big','P_zemas',.14);kit('Plant_4','P_roz',.42)
-kit('Flower_1_Group','F1',.42);kit('Flower_2_Group','F2',.46);kit('Flower_3_Group','F3',.5);kit('Flower_4_Group','F4',.55)
+kit('Flower_2_Group','F2',.46);kit('Flower_4_Group','F4',.55)
 kit('Mushroom_RedCap','M_kepure',.42);kit('Mushroom_Common','M_sviesa',.36);kit('Mushroom_Oyster','M_dideli',1.5)
 kit('RockPath_Round_Small_1','R_takas',.05);kit('RockPath_Round_Small_2','R_takas2',.05);kit('Rock_Medium_3','R_akmuo',.8);kit('Rock_Big_2','R_uola',1.6)
 # ---------- 3. savi modeliai ----------
