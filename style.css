@@ -397,3 +397,9 @@ button.glv{border:0;text-align:left;cursor:pointer}.glv small{display:block;font
 html.dk .gk{background:linear-gradient(#6a40c4,#4a289a);box-shadow:inset 0 0 0 1.5px #a878ec;color:#fff}
 .cia{animation:cia .65s ease-in-out 4 alternate}@keyframes cia{to{box-shadow:0 0 0 5px #f0459f}}
 .glv img{grid-row:1/4}.glv small{grid-column:2;margin-top:3px}
+
+/* ===== Diuka ir Ryžė: gyva 3D scena ===== */
+#stage{height:215px;margin-bottom:52px}.p3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .5s;z-index:1}.on3 .p3{opacity:1}.on3 .pw{opacity:0;pointer-events:none}.pw{transition:opacity .4s}
+.bub{bottom:178px}.pbt{position:absolute;left:0;right:0;top:100%;margin-top:4px;display:flex;justify-content:center;gap:10px;z-index:2}.pbt button{display:flex;align-items:center;gap:6px;min-height:44px;padding:3px 16px 3px 8px;border:0;border-radius:22px;background:linear-gradient(#fffafd,#ffd9f0);color:#7c2a80;font:700 14.5px/1.1 Figtree,sans-serif;box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px #f39ad6,0 7px 14px -6px #5b0f5599}.pbt img{width:36px;height:36px;object-fit:contain}.pbt button:active{transform:scale(.95)}
+html.dk .pbt button{background:linear-gradient(#6036b6,#3f2088);color:#fff;box-shadow:inset 0 0 0 2px #a878ec,0 8px 14px -8px #0d0428}
+@media(min-width:760px){#stage{height:230px}.bub{bottom:200px}}
