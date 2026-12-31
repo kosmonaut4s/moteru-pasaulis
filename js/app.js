@@ -269,7 +269,7 @@ const A = {
   async vreset() { if (await ask("Pradėti iš naujo?", "PIN atkurti neįmanoma. Šio skyriaus pastabos ir mėgstami bus ištrinti, kiti duomenys liks.", "Ištrinti ir pradėti")) { ls.del(DU_KEY); rr(); } },
   age(v) { S.prof.age = S.prof.age === v ? "" : v; upd(); }, mode(v) { S.cyc.mode = v; upd(); }, int(v) { tog(S.prof.int, v); upd(); }, goal(v) { tog(S.prof.goals, v); upd(); }, hum(v) { tog(S.prof.humor, v); upd(); }, look(v) { S.prefs.look = v; upd(); }, tone(v) { S.prefs.tone = v; upd(); },
   exp() { saveFile(`moteru-pasaulis-kopija-${today()}.json`, JSON.stringify({ app: "moteru-pasaulis", data: S, dviem: ls.get(DU_KEY), pora: ls.get(PO_KEY) }, null, 1), "application/json"); },
-  async wipe() { if (await ask("Tikrai ištrinti viską?", "Visi šios programėlės duomenys šiame įrenginyje bus ištrinti visam laikui.", "Taip, ištrinti")) { mainKey = null; await chain; ls.del(DB_KEY); ls.del(DU_KEY); ls.del(PO_KEY); pv = pKey = null; S = fresh(); vault = vKey = null; locked = false; step = 0; location.hash = "pradzia"; render(); toast("Viskas ištrinta."); } },
+  async wipe() { if (await ask("Tikrai ištrinti viską?", "Visi šios programėlės duomenys šiame įrenginyje bus ištrinti visam laikui.", "Taip, ištrinti")) { mainKey = null; await chain; ls.del(DB_KEY); ls.del(DU_KEY); ls.del(PO_KEY); ls.del("mp.inst"); pv = pKey = null; S = fresh(); vault = vKey = null; locked = false; step = 0; location.hash = "pradzia"; render(); toast("Viskas ištrinta."); } },
   async locknow() { await save(); mainKey = null; S = fresh(); vault = vKey = pv = pKey = null; locked = true; render(); }, async pinoff() { if (await ask("Išjungti PIN?", "Duomenys šiame įrenginyje bus laikomi nešifruoti.", "Išjungti")) { mainKey = null; upd(); } },
   onbb() { step--; render(); }, skip() { S.onb = true; keepData(); save(); render(); }
 };
@@ -302,9 +302,9 @@ const FO = {
 };
 document.addEventListener("submit", e => { e.preventDefault(); FO[e.target.dataset.f]?.(e.target); });
 
-Object.assign(A, LA, { install, instno() { S.prefs.inst = true; upd(); } }); C.full = e => { S.prefs.full = e.checked; leftFull = false; save(); if (e.checked) goFull(); else if (document.fullscreenElement) document.exitFullscreen(); }; Object.assign(C, LC); Object.assign(IN, LI); Object.assign(FO, LF);
+Object.assign(A, LA, { insgo: () => offerGo(), insno() { $("#ins").close(); }, inscopy: () => copy(location.origin + location.pathname), install, instno() { S.prefs.inst = true; upd(); } }); C.full = e => { S.prefs.full = e.checked; leftFull = false; save(); if (e.checked) goFull(); else if (document.fullscreenElement) document.exitFullscreen(); }; Object.assign(C, LC); Object.assign(IN, LI); Object.assign(FO, LF);
 /* ---------- paleidimas ---------- */
 { const raw = ls.get(DB_KEY); ls.set("mp.t", "1"); ls.del("mp.t"); if (raw) try { const o = JSON.parse(raw); if (o.enc) locked = true; else S = clean(o); } catch { toast("Seni duomenys sugadinti, todėl pradedame iš naujo."); } }
 render(); tick(); setInterval(tick, 20000); document.addEventListener("visibilitychange", () => document.hidden || tick());
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", look); const thObs = new MutationObserver(look); thObs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-startSW(); if (S.onb || locked) keepData();
+insInit(); offer(); startSW(); if (S.onb || locked) keepData();
