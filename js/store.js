@@ -3,7 +3,7 @@ const DB_KEY = "mp.data", DU_KEY = "mp.du";
 const fresh = () => { const f = { v: 1, onb: false,
   prof: { name: "Viktorija", nick: "Vika, Viktoriuk", age: "", int: [], goals: [], humor: [] },
   cyc: { mode: "cikl", len: 28, dur: 5 }, per: [], logs: {},
-  prefs: { look: "light", tone: "ros", calm: false, detail: false, full: true, inst: false, v2: true, v3: true },
+  prefs: { look: "light", tone: "ros", calm: false, anim: 0, detail: false, full: true, inst: false, v2: true, v3: true },
   rem: [], fired: {}, done: {}, read: [], fav: [], pts: {}, chal: {}, rut: [], rdone: {}, plan: [], docq: [], docown: [], ach: [], m: mfresh() }; f.gd = gdStart(f); return f; };
 let S, mainKey = null, memOnly = false;
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { memOnly = true; return null; } },
@@ -46,7 +46,7 @@ function clean(o) { // importuoti ar seni duomenys: tik žinomi laukai ir tinkam
   f.logs = byDay(o.logs, v => { v = obj(v); const q = {}; if (MOODS[v.mood]) q.mood = v.mood;
     for (const [k, a, b] of [["energy", 1, 5], ["sleep", 1, 5], ["stress", 1, 5], ["pain", 0, 10], ["head", 0, 3], ["skin", 0, 3], ["app", 0, 2], ["flow", 0, 4], ["water", 0, 30], ["ex", 0, 600]]) { const n = num(v[k], a, b, null); if (n != null) q[k] = n; }
     q.sy = arr(v.sy).filter(x => SYMPT.includes(x)); if (v.note) q.note = str(v.note); return q; });
-  f.prefs = { v2: true, v3: true, look: r.v3 && ["auto", "light", "dark"].includes(r.look) ? r.look : "light", tone: ["ros", "lav", "but"].includes(r.tone) ? r.tone : "ros", calm: !!r.calm, detail: !!r.detail, full: r.full !== false, inst: !!r.inst };
+  f.prefs = { v2: true, v3: true, look: r.v3 && ["auto", "light", "dark"].includes(r.look) ? r.look : "light", tone: ["ros", "lav", "but"].includes(r.tone) ? r.tone : "ros", calm: !!r.calm, anim: [0, 1, 2].includes(r.anim) ? r.anim : 0, detail: !!r.detail, full: r.full !== false, inst: !!r.inst };
   f.rem = arr(o.rem).map((x, i) => ({ id: "r" + i + Math.random().toString(36).slice(2, 7), old: str(obj(x).id, 30), type: str(obj(x).type, 12), title: str(obj(x).title, 120), time: /^\d\d:\d\d$/.test(obj(x).time) ? x.time : "09:00", rep: ["kasdien", "savaite", "karta"].includes(obj(x).rep) ? x.rep : "kasdien", date: ISO.test(obj(x).date) ? x.date : null, before: Math.round(num(obj(x).before, 0, 7, 2)), on: obj(x).on !== false })).filter(x => RTYPE[x.type]);
   const idm = Object.fromEntries(f.rem.map(x => [x.old, x.id])); f.rem.forEach(x => delete x.old);
   for (const [k, v] of Object.entries(obj(o.fired))) if (idm[k] && ISO.test(v)) f.fired[idm[k]] = v;
