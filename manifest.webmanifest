@@ -1,1 +1,75 @@
-{"name":"Moterų pasaulis","short_name":"M. pasaulis","lang":"lt","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffe6fa","theme_color":"#ff9fdc","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "name": "Moterų pasaulis",
+ "short_name": "M. pasaulis",
+ "lang": "lt",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#ffe6fa",
+ "theme_color": "#ff9fdc",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "dir": "ltr",
+ "categories": [
+  "health",
+  "lifestyle",
+  "entertainment"
+ ],
+ "description": "Ciklas, savijauta, žinios, meilė ir geras humoras vienoje vietoje.",
+ "shortcuts": [
+  {
+   "name": "Ciklas",
+   "url": "./index.html#ciklas",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Dienoraštis",
+   "url": "./index.html#dienorastis",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Meilė ir juokas",
+   "url": "./index.html#meile",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
