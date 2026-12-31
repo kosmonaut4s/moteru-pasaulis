@@ -381,3 +381,4 @@ html.dk .onb{background:linear-gradient(#2a115e4d,#2a115e8c),url(img/bg-vakaras.
 html.dk{--w0:#35156fb8;--w1:#a878ec;--w2:#6b43c4;--w3:#a03a96;--w4:#e879ba}#fx i:nth-child(3n){background-image:url(img/n-g-roze.webp);clip-path:none}
 html.dk .big .ring [opacity='.45']{opacity:.75}
 .key .k-bl{background:#e0307a}.key .k-ov{background:#ffc64d}.key .k-fe{background:#cfb0fc}
+@media(min-width:760px){.lkt{right:auto;left:16px}}

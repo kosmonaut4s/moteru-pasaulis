@@ -3,7 +3,7 @@ import numpy as np,json;from PIL import Image,ImageFilter;from scipy import ndim
 O='/home/claude/mp/img/';P=json.load(open('w/logo-pos.json'));W,H=1200,1422;r=np.random.default_rng(12);A=np.zeros((H,W));L=np.zeros((H,W))
 for n in('n-remas','n-pasaulis','n-moteru','n-kaspinas'):
     im=Image.open(O+n+'.webp').convert('RGBA');x,y,w=P[n];im=im.resize((round(w/100*W),round(im.height*w/100*W/im.width)));a=np.asarray(im).astype(float)/255;X,Y=round(x/100*W),round(y/100*H);h,ww=a.shape[:2];y0=max(0,Y);x0=max(0,X);h2=min(H-y0,h);w2=min(W-x0,ww);s=a[:h2,:w2];l=s[...,:3].mean(-1)*s[...,3];L[y0:y0+h2,x0:x0+w2]=np.where(s[...,3]>.5,l,L[y0:y0+h2,x0:x0+w2]);A[y0:y0+h2,x0:x0+w2]=np.maximum(A[y0:y0+h2,x0:x0+w2],s[...,3])
-hi=np.argwhere((L>np.quantile(L[A>.9],.90))&(A>.9))
+hi=np.argwhere((L>np.quantile(L[A>.9],.90))&(A>.9)&(np.mgrid[0:H,0:W][0]<H*.865))
 for k in range(3):
     C=np.zeros((H,W,3));al=np.zeros((H,W));pts=[]
     def star(x,y,q,c,st=1):
