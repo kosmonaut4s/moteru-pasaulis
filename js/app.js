@@ -298,7 +298,7 @@ const FO = {
 };
 document.addEventListener("submit", e => { e.preventDefault(); FO[e.target.dataset.f]?.(e.target); });
 
-Object.assign(A, LA, GA, MA, { insgo: () => offerGo(), insno() { $("#ins").close(); }, inscopy: () => copy(location.origin + location.pathname), install, instno() { S.prefs.inst = true; upd(); } }); C.full = e => { S.prefs.full = e.checked; leftFull = false; save(); if (e.checked) goFull(); else if (document.fullscreenElement) document.exitFullscreen(); }; Object.assign(C, LC); Object.assign(IN, LI); Object.assign(FO, LF);
+Object.assign(A, LA, GA, MA, UPA, { insgo: () => offerGo(), insno() { $("#ins").close(); }, inscopy: () => copy(location.origin + location.pathname), install, instno() { S.prefs.inst = true; upd(); } }); C.full = e => { S.prefs.full = e.checked; leftFull = false; save(); if (e.checked) goFull(); else if (document.fullscreenElement) document.exitFullscreen(); }; Object.assign(C, LC); Object.assign(IN, LI); Object.assign(FO, LF);
 /* ---------- paleidimas ---------- */
 { const raw = ls.get(DB_KEY); ls.set("mp.t", "1"); ls.del("mp.t"); if (raw) try { const o = JSON.parse(raw); if (o.enc) locked = true; else S = clean(o); } catch { toast("Seni duomenys sugadinti, todėl pradedame iš naujo."); } }
 render(); tick(); setInterval(tick, 20000); document.addEventListener("visibilitychange", () => document.hidden || tick());
