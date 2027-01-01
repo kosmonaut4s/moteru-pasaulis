@@ -4,7 +4,7 @@ const I = (n, c = "") => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="
 const rot = (n, f) => Array.from({ length: n }, (_, i) => f(i, 360 / n * i)).join("");
 const pic = (n, c = "bloom", alt = "") => `<img class="${c}" src="img/${n}.webp" alt="${alt}" decoding="async">`;
 const moodFlower = m => m ? pic("n-" + m, "mf") : `<svg class="mf" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 44C8 28 18 13 30 24 42 13 52 28 30 44z" fill="none" stroke="#f59bdc" stroke-width="3"/></svg>`;
-const bloom = k => pic(typeof k === "string" ? k : "z" + k % 12);
+const bloom = k => pic(typeof k === "string" ? k : "zg" + k % 20);
 const PCOL = { m: "#e3175f", f: "#ff74bd", o: "#ffae1f", l: "#9b63ee", n: "#ff9fdc" };
 const HEART = "M0 13C-22-3-11-19 0-8 11-19 22-3 0 13z";
 function bigFlower(r, mood, sel) { // kiekviena širdelė – ciklo diena
